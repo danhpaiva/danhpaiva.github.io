@@ -73,9 +73,9 @@ test.describe('Seções do currículo', () => {
     await expect(page.locator('#educacao')).toContainText('Educação');
   });
 
-  test('exibe os 3 itens de formação', async ({ page }) => {
+  test('exibe os 4 itens de formação', async ({ page }) => {
     const cards = page.locator('#educacao .edu-item');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(4);
   });
 
   test('PUC Minas está na educação', async ({ page }) => {
