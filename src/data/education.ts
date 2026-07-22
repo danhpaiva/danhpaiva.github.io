@@ -2,6 +2,20 @@ import type { EducationEntry } from './types';
 
 export const education: EducationEntry[] = [
   {
+    degree:      'MBA',
+    field:       'Engenharia de Software',
+    institution: 'USP/Esalq',
+    period:      'Out 2026 – Abr 2028',
+    level:       'MBA',
+    color:       'orange',
+    icon:        '📊',
+    description: 'MBA com foco em arquitetura de software, cloud computing, DevOps, engenharia de dados e IA aplicada, preparando para posições estratégicas de liderança técnica e gestão de tecnologia.',
+    skills: [
+      'Clean Architecture', 'Cloud Computing', 'Microsserviços', 'DevOps',
+      'Kubernetes', 'DDD', 'RAG & Vector DBs', 'Observabilidade', 'Segurança da Informação',
+    ],
+  },
+  {
     degree:      'Especialização',
     field:       'Inteligência Artificial',
     institution: 'Universidade Tecnológica Federal do Paraná',
