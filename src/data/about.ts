@@ -10,7 +10,7 @@ export const stats: Stat[] = [
 export const location: LocationInfo = {
   city: 'Belo Horizonte',
   region: 'Minas Gerais, Brasil',
-  workMode: 'Remoto / Híbrido',
+  workMode: 'Remoto / Híbrido / Presencial',
   workModeDetail: 'Aberto a relocação',
 };
 
