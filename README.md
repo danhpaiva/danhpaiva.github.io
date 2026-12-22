@@ -37,16 +37,16 @@ Currículo web estático construído com **Astro 7**, layout **Bento Grid** resp
 
 ## Stack
 
-| Tecnologia | Uso |
-|---|---|
-| [Astro 7](https://astro.build) | Framework — output 100% estático |
-| CSS Custom Properties | Estilização sem frameworks |
-| Google Fonts (Inter + JetBrains Mono) | Tipografia |
-| GitHub Actions | CI/CD + Lighthouse CI automatizados |
-| GitHub Pages | Hospedagem |
-| `@astrojs/sitemap` | Sitemap gerado automaticamente |
-| Lighthouse CI (`treosh/lighthouse-ci-action`) | Auditoria de performance e acessibilidade |
-| Playwright | Testes E2E — navegação, seções, links e SEO |
+| Tecnologia                                    | Uso                                         |
+| --------------------------------------------- | ------------------------------------------- |
+| [Astro 7](https://astro.build)                | Framework — output 100% estático            |
+| CSS Custom Properties                         | Estilização sem frameworks                  |
+| Google Fonts (Inter + JetBrains Mono)         | Tipografia                                  |
+| GitHub Actions                                | CI/CD + Lighthouse CI automatizados         |
+| GitHub Pages                                  | Hospedagem                                  |
+| `@astrojs/sitemap`                            | Sitemap gerado automaticamente              |
+| Lighthouse CI (`treosh/lighthouse-ci-action`) | Auditoria de performance e acessibilidade   |
+| Playwright                                    | Testes E2E — navegação, seções, links e SEO |
 
 ---
 
@@ -74,14 +74,48 @@ npm run dev
 
 ### Scripts disponíveis
 
-| Comando | Descrição |
-|---|---|
-| `npm run dev` | Servidor local com hot-reload |
-| `npm run build` | Gera o build estático em `dist/` |
-| `npm run preview` | Prévia local do build gerado |
-| `npm run test:e2e` | Roda os testes E2E (requer build antes) |
-| `npm run test:e2e:ui` | Abre o Playwright UI para debug visual |
+| Comando                   | Descrição                                |
+| ------------------------- | ---------------------------------------- |
+| `npm run dev`             | Servidor local com hot-reload            |
+| `npm run build`           | Gera o build estático em `dist/`         |
+| `npm run preview`         | Prévia local do build gerado             |
+| `npm run test:e2e`        | Roda os testes E2E (requer build antes)  |
+| `npm run test:e2e:ui`     | Abre o Playwright UI para debug visual   |
 | `npm run test:e2e:report` | Abre o relatório HTML da última execução |
+
+---
+
+## Manutenção e atualização de dependências
+
+Fluxo utilizado para subir o Astro (ex.: `v7.5.3`) dentro das faixas do `package.json`, auditar avisos transitórios e validar o build antes do commit:
+
+```bash
+# 1. Atualiza pacotes dentro das faixas permitidas no package.json
+npm update
+
+# 2. Confere o servidor local e a versão ativa do Astro
+npm run dev
+
+# 3. Inspeciona vulnerabilidades e checa se há patches mais novos para Astro/SVGO
+npm audit
+npm outdated astro svgo
+
+# 4. Valida tipos/diagnósticos nos arquivos Astro (instala @astrojs/check/typescript se necessário)
+npx astro check
+
+# 5. Gera o build estático final em dist/ (páginas + assets + sitemap)
+npm run build
+```
+
+> **Nota sobre `npm audit`:** advisories transitórios na cadeia `astro → svgo → css-select → css-what/domutils` afetam apenas o tempo de build/otimização (não vão para o bundle final do GitHub Pages). Evite `npm audit fix --force` se ele sugerir downgrade de versão major do Astro.
+
+```bash
+# 6. Revise o diff e commite apenas após check e build verdes
+git status
+git diff package.json
+git add package.json package-lock.json
+git commit -m "chore: update dependencies and verify astro build"
+```
 
 ---
 
